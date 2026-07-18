@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Cuánto sabes del cuerpo humano? · Español Médico A2 · Clase 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--graf:#36454F;--graf-d:#1F262B;--amber:#E8A33D;--amber-d:#B57B1E;--mustard:#F7EED9;--mustard-d:#F0E2C2;--ink:#2E3438;--muted:#7C878E;--ok:#27AE60;--ok-bg:#e8f6ee;--bad:#C0392B;--bad-bg:#fbeae8;--teal:#2E9C82}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--mustard);color:var(--ink);min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:24px 20px 60px}
+header{background:var(--graf);border-radius:16px;padding:26px 30px;color:#fff;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-70px;top:-90px;width:240px;height:240px;border-radius:50%;background:rgba(232,163,61,.22)}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--amber);text-transform:uppercase}
+h1{font-family:'Fraunces',Cambria,serif;font-size:clamp(24px,5vw,36px);margin:6px 0 4px;position:relative;z-index:1}
+.sub{color:#cfd6da;font-size:14px;position:relative;z-index:1}
+.screen{display:none}.screen.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- INICIO ---------- */
+.hero{display:grid;grid-template-columns:1fr 260px;gap:18px;margin-top:18px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;padding:22px 24px;box-shadow:0 1px 3px rgba(31,38,43,.08)}
+.card h2{font-family:'Fraunces',serif;font-size:20px;color:var(--graf);margin-bottom:6px}
+.card p{font-size:14px;line-height:1.6;color:var(--ink)}
+.card p.mut{color:var(--muted);font-size:13px}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.syschips{display:flex;flex-wrap:wrap;gap:8px}
+.sys{border:2px solid var(--mustard-d);background:var(--mustard);border-radius:999px;padding:8px 14px;font:600 13px 'Inter';color:var(--graf);cursor:pointer;transition:.12s;display:flex;align-items:center;gap:7px}
+.sys:hover{border-color:var(--amber)}
+.sys.on{background:var(--graf);border-color:var(--graf);color:#fff}
+.sys .dot{width:9px;height:9px;border-radius:50%;background:var(--amber)}
+.sys.on .dot{background:var(--amber)}
+.lenrow{display:flex;gap:8px;flex-wrap:wrap}
+.len{border:2px solid var(--mustard-d);background:var(--mustard);border-radius:10px;padding:9px 16px;font:600 13.5px 'Inter';color:var(--graf);cursor:pointer;transition:.12s}
+.len:hover{border-color:var(--amber)}
+.len.on{background:var(--amber);border-color:var(--amber);color:var(--graf-d)}
+.btn{border:none;border-radius:12px;padding:13px 22px;font:700 15px 'Inter';cursor:pointer;transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.primary{background:var(--amber);color:var(--graf-d)}
+.btn.dark{background:var(--graf);color:#fff}
+.btn.ghost{background:#fff;color:var(--graf);box-shadow:0 1px 3px rgba(31,38,43,.08)}
+.btn.big{width:100%;padding:16px;font-size:16px;margin-top:18px}
+/* silueta */
+.figure{background:var(--graf);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.figure svg{width:100%;max-width:150px;height:auto}
+.figure .cap{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);text-align:center}
+.organ{transition:.25s;transform-origin:center}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+
+/* ---------- QUIZ ---------- */
+.hud{display:flex;align-items:center;gap:12px;margin:18px 0 10px;flex-wrap:wrap}
+.hud .pill{background:#fff;border-radius:999px;padding:8px 14px;font:600 13px 'Inter';color:var(--graf);box-shadow:0 1px 3px rgba(31,38,43,.08)}
+.hud .pill b{color:var(--amber-d)}
+.hud .grow{flex:1}
+.progressbar{height:8px;background:var(--mustard-d);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.progressbar>div{height:100%;background:var(--amber);width:0;transition:width .35s}
+.qcard{background:#fff;border-radius:20px;padding:28px;box-shadow:0 4px 18px rgba(31,38,43,.08)}
+@media(max-width:560px){.qcard{padding:20px}}
+.qcat{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--amber-d);background:var(--mustard);border-radius:999px;padding:5px 11px;margin-bottom:12px}
+.qtext{font-family:'Fraunces',serif;font-size:clamp(19px,3.4vw,25px);font-weight:700;color:var(--graf);line-height:1.35;margin-bottom:18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.vf{grid-template-columns:1fr 1fr}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{border:2px solid var(--mustard-d);background:var(--mustard);border-radius:12px;padding:14px 16px;font:500 15px 'Inter';color:var(--ink);cursor:pointer;text-align:left;transition:.14s;display:flex;align-items:center;gap:10px}
+.opt .k{flex:none;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--muted);font:700 12px 'Inter';display:flex;align-items:center;justify-content:center}
+.opt:hover:not(:disabled){border-color:var(--amber);transform:translateY(-1px)}
+.opt.correct{background:var(--ok-bg);border-color:var(--ok);color:#14532d;font-weight:700}
+.opt.correct .k{background:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:#7f1d1d}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{display:none;margin-top:16px;border-radius:12px;padding:13px 16px;font-size:14px;line-height:1.55;border-left:4px solid var(--amber)}
+.fb.on{display:block;animation:fade .25s}
+.fb.good{background:var(--ok-bg);border-left-color:var(--ok)}
+.fb.bad{background:var(--bad-bg);border-left-color:var(--bad)}
+.fb .ft{font-weight:700;color:var(--graf);margin-bottom:3px;display:flex;align-items:center;gap:7px}
+.fb .fx{color:var(--ink)}
+.fb .fx b{color:var(--amber-d)}
+.qbar{display:flex;justify-content:flex-end;margin-top:16px}
+.streak{font:700 13px 'Inter';color:var(--amber-d)}
+
+/* ---------- RESULTADOS ---------- */
+.res-top{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+@media(max-width:640px){.res-top{grid-template-columns:1fr;text-align:center;justify-items:center}}
+.ring{position:relative;width:180px;height:180px}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .val .big{font-family:'Fraunces',serif;font-size:40px;font-weight:700;color:var(--graf);line-height:1}
+.ring .val .small{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+.badge{font-family:'Fraunces',serif;font-size:26px;color:var(--graf);margin-bottom:4px}
+.bars{margin-top:8px;display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:1fr 60px;gap:10px;align-items:center;font-size:13px}
+.bar .bn{color:var(--graf);font-weight:600}
+.bar .btrack{grid-column:1/-1;height:7px;background:var(--mustard-d);border-radius:99px;overflow:hidden}
+.bar .btrack>div{height:100%;background:var(--teal);border-radius:99px;transition:width .6s}
+.bar .bs{text-align:right;color:var(--muted);font-weight:600}
+.review{margin-top:8px;display:flex;flex-direction:column;gap:10px}
+.rv{background:var(--mustard);border-radius:12px;padding:13px 16px;font-size:13.5px;line-height:1.5}
+.rv .rq{font-weight:700;color:var(--graf);margin-bottom:4px}
+.rv .ra{color:var(--bad);text-decoration:line-through;margin-right:8px}
+.rv .rc{color:var(--ok);font-weight:700}
+.rv .re{color:var(--muted);margin-top:4px;font-size:12.5px}
+.talk{background:var(--graf);color:#fff;border-radius:16px;padding:22px 26px;margin-top:16px}
+.talk h3{font-family:'Fraunces',serif;color:var(--amber);font-size:19px;margin-bottom:8px}
+.talk ul{margin:0;padding-left:20px}
+.talk li{font-size:14px;line-height:1.7;color:#e6ebee}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+footer{text-align:center;margin-top:34px;font-size:12.5px;color:var(--muted)}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Español Médico A2 · Clase 4 · Actividad extra</div>
+    <h1>¿Cuánto sabes del cuerpo humano?</h1>
+    <div class="sub">Quiz rápido para repasar los sistemas del cuerpo humano y su vocabulario en español</div>
+  </header>
+
+  <!-- ============ INICIO ============ -->
+  <section class="screen on" id="s-start">
+    <div class="hero">
+      <div class="card">
+        <h2>Ponte a prueba</h2>
+        <p>Elige los sistemas que quieres repasar y cuántas preguntas quieres responder. Después de cada respuesta verás la explicación con el término en español.</p>
+        <div class="lbl">1 · Elige los sistemas</div>
+        <div class="syschips" id="syschips"></div>
+        <div class="lbl">2 · ¿Cuántas preguntas?</div>
+        <div class="lenrow" id="lenrow"></div>
+        <button class="btn primary big" id="go">🧠 Empezar el quiz</button>
+        <p class="mut" style="margin-top:10px;text-align:center" id="poolinfo"></p>
+      </div>
+      <div class="figure">
+        <svg viewBox="0 0 100 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- silueta -->
+          <path d="M50 8a10 10 0 100 20 10 10 0 000-20zM34 32h32c5 0 8 3 8 8v42c0 3-2 5-5 5h-2v46c0 2-1 4-3 4h-8c-2 0-3-2-3-4v-34h-6v34c0 2-1 4-3 4h-8c-2 0-3-2-3-4V87h-2c-3 0-5-2-5-5V40c0-5 3-8 8-8z" fill="rgba(255,255,255,.10)"/>
+          <!-- cerebro -->
+          <circle class="organ pulse" cx="50" cy="18" r="6" fill="#E8A33D" style="animation-delay:0s"/>
+          <!-- pulmones -->
+          <ellipse class="organ pulse" cx="42" cy="50" rx="6" ry="10" fill="#2E9C82" style="animation-delay:.4s"/>
+          <ellipse class="organ pulse" cx="58" cy="50" rx="6" ry="10" fill="#2E9C82" style="animation-delay:.4s"/>
+          <!-- corazón -->
+          <circle class="organ pulse" cx="50" cy="52" r="4.6" fill="#C0392B" style="animation-delay:.8s"/>
+          <!-- estómago -->
+          <ellipse class="organ pulse" cx="50" cy="72" rx="8" ry="6" fill="#E8A33D" style="animation-delay:1.2s"/>
+          <!-- huesos / columna -->
+          <rect class="organ pulse" x="48.5" y="34" width="3" height="52" rx="1.5" fill="#F0E2C2" style="animation-delay:1.6s"/>
+        </svg>
+        <div class="cap" id="figcap">6 sistemas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="screen" id="s-quiz">
+    <div class="hud">
+      <span class="pill">Pregunta <b id="h-n">1</b> de <b id="h-t">10</b></span>
+      <span class="pill">Aciertos: <b id="h-score">0</b></span>
+      <span class="pill" id="h-streak-pill" style="display:none">🔥 Racha: <b id="h-streak">0</b></span>
+      <span class="grow"></span>
+      <button class="btn ghost" id="quit" style="padding:8px 14px;font-size:13px">✕ Salir</button>
+    </div>
+    <div class="progressbar"><div id="prog"></div></div>
+    <div class="qcard">
+      <span class="qcat" id="q-cat"></span>
+      <div class="qtext" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+      <div class="fb" id="q-fb"><div class="ft" id="fb-t"></div><div class="fx" id="fb-x"></div></div>
+      <div class="qbar"><button class="btn dark" id="next" style="display:none">Siguiente →</button></div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTADOS ============ -->
+  <section class="screen" id="s-res">
+    <div class="card" style="margin-top:18px">
+      <div class="res-top">
+        <div class="ring">
+          <svg width="180" height="180" viewBox="0 0 180 180">
+            <circle cx="90" cy="90" r="76" fill="none" stroke="#F0E2C2" stroke-width="14"/>
+            <circle id="ring-fg" cx="90" cy="90" r="76" fill="none" stroke="#E8A33D" stroke-width="14" stroke-linecap="round" stroke-dasharray="477" stroke-dashoffset="477" style="transition:stroke-dashoffset 1s ease"/>
+          </svg>
+          <div class="val"><div class="big" id="r-pct">0%</div><div class="small" id="r-frac">0 de 0</div></div>
+        </div>
+        <div>
+          <div class="badge" id="r-badge"></div>
+          <p class="mut" id="r-msg" style="margin-bottom:14px"></p>
+          <div class="lbl" style="margin:0 0 8px">Resultados por sistema</div>
+          <div class="bars" id="r-bars"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px" id="r-review-card">
+      <h2>Repasa lo que fallaste</h2>
+      <p class="mut" style="margin-bottom:12px">Anota estos términos: son los que debes repasar.</p>
+      <div class="review" id="r-review"></div>
+    </div>
+
+    <div class="talk">
+      <h3>💬 Comenten las respuestas en voz alta</h3>
+      <ul>
+        <li>¿Qué términos eran nuevos para ti?</li>
+        <li>¿Cuál te costó más traducir del inglés al español?</li>
+        <li>¿Usas alguno de estos términos con tus pacientes? ¿Cómo se lo explicarías a un paciente sin formación médica?</li>
+      </ul>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="again">🔄 Jugar otra vez</button>
+      <button class="btn ghost" id="failed" style="display:none">🎯 Repetir solo los fallos</button>
+      <button class="btn ghost" id="home">⚙️ Cambiar sistemas</button>
+    </div>
+  </section>
+
+  <footer>Curso <b>Español Médico A2</b> · AWLCI · Clase 4 · Actividad extra<br>© Catalina Espinosa</footer>
+</div>
+
+<script>
+/* ================== DATOS ================== */
+const SYS=[
+ {id:0,n:"Cardiovascular",ic:"❤️"},
+ {id:1,n:"Respiratorio",ic:"🫁"},
+ {id:2,n:"Cerebro y nervios",ic:"🧠"},
+ {id:3,n:"Huesos y músculos",ic:"🦴"},
+ {id:4,n:"Digestivo",ic:"🍽️"},
+ {id:5,n:"Sentidos y piel",ic:"👁️"},
+];
+// [sistema, pregunta, opciones, índiceCorrecto, explicación]
+const Q=[
+[0, "¿Cuántas cavidades tiene el corazón humano?", ["Dos", "Tres", "Cuatro", "Seis"], 2, "El corazón tiene <b>cuatro cavidades</b>: dos <b>aurículas</b> (arriba) y dos <b>ventrículos</b> (abajo)."],
+[0, "¿Cómo se llaman los vasos que llevan la sangre <i>desde</i> el corazón al resto del cuerpo?", ["Las venas", "Los capilares", "Los nervios", "Las arterias"], 3, "Las <b>arterias</b> salen del corazón; las <b>venas</b> traen la sangre de vuelta. Truco: <b>A</b>rteria = <b>A</b>lejarse del corazón."],
+[0, "El paciente dice: «Tengo la tensión alta». ¿De qué habla?", ["De la frecuencia cardiaca", "Del colesterol", "Del pulso", "De la presión arterial"], 3, "«Tensión» y <b>presión arterial</b> son sinónimos en español coloquial (<i>blood pressure</i>). No es lo mismo que el pulso."],
+[0, "¿Qué es un «soplo cardíaco»?", ["Un dolor fuerte en el pecho", "Una arritmia siempre grave", "Un sonido anormal del corazón", "Un tipo de infarto"], 2, "El <b>soplo cardíaco</b> (<i>heart murmur</i>) es un sonido anormal que se oye al auscultar. No siempre indica enfermedad."],
+[0, "¿Qué célula de la sangre transporta el oxígeno?", ["El glóbulo rojo", "El glóbulo blanco", "La plaqueta", "El plasma"], 0, "El <b>glóbulo rojo</b> (eritrocito) contiene <b>hemoglobina</b>, que transporta el oxígeno."],
+[0, "«El paciente tiene un coágulo en la pierna.» ¿Cómo se dice «coágulo» en inglés?", ["Cramp", "Bruise", "Clot", "Swelling"], 2, "<b>El coágulo</b> = <i>clot</i>. Si viaja y obstruye un vaso, hablamos de <b>embolismo</b> o <b>trombosis</b>."],
+[0, "¿Cuál es la arteria más grande del cuerpo?", ["La vena cava", "La arteria coronaria", "La arteria femoral", "La aorta"], 3, "<b>La aorta</b> sale del ventrículo izquierdo y distribuye la sangre oxigenada a todo el cuerpo."],
+[0, "¿Qué función tienen las plaquetas?", ["Ayudar a coagular la sangre", "Transportar oxígeno", "Combatir infecciones", "Producir hormonas"], 0, "Las <b>plaquetas</b> forman el coágulo que detiene la hemorragia. Los <b>glóbulos blancos</b> combaten infecciones."],
+[0, "¿Qué mide el «pulso»?", ["La fuerza de la sangre en las arterias", "La cantidad de oxígeno en sangre", "El nivel de colesterol", "Las pulsaciones del corazón por minuto"], 3, "El <b>pulso</b> o <b>frecuencia cardiaca</b> son latidos por minuto. La <b>presión arterial</b> mide la fuerza de la sangre."],
+[0, "¿Qué es «la angina de pecho»?", ["Dolor en el pecho por falta de riego al corazón", "Una infección de garganta", "Una arritmia del corazón", "Una inflamación del pulmón"], 0, "<b>La angina de pecho</b> es dolor u opresión por falta de oxígeno en el músculo cardíaco. Ojo: «angina» también puede significar infección de garganta en lenguaje coloquial."],
+[0, "¿Qué prueba registra la actividad eléctrica del corazón?", ["El electroencefalograma (EEG)", "El electrocardiograma (ECG)", "La radiografía de tórax", "La espirometría"], 1, "El <b>electrocardiograma</b> registra el corazón; el <b>electroencefalograma</b>, el cerebro."],
+[0, "El paciente dice que se siente «sin aliento». ¿Cómo lo anotarías en la historia clínica?", ["Dolor torácico", "Disnea o falta de aire", "Palpitaciones", "Mareo"], 1, "«Sin aliento» = <b>disnea</b> o falta de aire (<i>short of breath</i>). Traduce siempre lo coloquial a término clínico."],
+[0, "¿Qué es «la aterosclerosis»?", ["Acumulación de placa en las arterias", "Un ritmo cardíaco irregular", "Un aumento del tamaño del corazón", "Una infección del corazón"], 0, "<b>La aterosclerosis</b> es el endurecimiento y estrechamiento de las arterias por <b>placa</b> (grasa y colesterol)."],
+[0, "¿Cómo se llama el aparato que da una descarga eléctrica para restablecer el ritmo cardíaco?", ["El nebulizador", "El desfibrilador", "El respirador", "El marcapasos externo"], 1, "<b>El desfibrilador</b>. El <b>nebulizador</b> administra medicación inhalada, y el <b>respirador</b> ayuda a respirar."],
+[0, "¿Qué significa «la arritmia»?", ["Un ritmo cardíaco irregular", "Una presión arterial baja", "Un corazón muy grande", "Una obstrucción arterial"], 0, "<b>La arritmia</b> es un ritmo irregular: puede ser demasiado rápido (taquicardia) o lento (bradicardia)."],
+[0, "¿Qué análisis pide el médico para ver los glóbulos rojos, blancos y plaquetas?", ["El perfil lipídico", "El perfil tiroideo", "El conteo de sangre completo (hemograma)", "El análisis de orina"], 2, "El <b>hemograma</b> o <b>conteo de sangre completo</b> (<i>CBC</i>) es el análisis básico de las células sanguíneas."],
+[0, "¿Qué es «un infarto de miocardio»?", ["Una subida brusca de la tensión", "La muerte de tejido del corazón por falta de riego", "Un desmayo por estrés", "Una infección del músculo cardíaco"], 1, "<b>El infarto</b> (<i>heart attack</i>) ocurre cuando se obstruye una arteria coronaria y el músculo del corazón deja de recibir sangre."],
+[1, "¿Dónde ocurre el intercambio de oxígeno y dióxido de carbono?", ["En los alvéolos", "En la tráquea", "En los bronquios", "En la laringe"], 0, "En los <b>alvéolos</b>, unos saquitos diminutos al final de los bronquiolos. Allí el oxígeno pasa a la sangre."],
+[1, "¿Qué músculo es el principal responsable de la respiración?", ["El pectoral", "El diafragma", "El bíceps", "El esternocleidomastoideo"], 1, "El <b>diafragma</b> se contrae y baja para que entre el aire (<b>inhalar</b>) y se relaja para expulsarlo (<b>exhalar</b>)."],
+[1, "La paciente dice: «Tengo el pecho cargado y toso flema verdosa». ¿Qué sospecharías?", ["Una fractura de costilla", "Un ataque de pánico", "Una alergia al polen", "Una bronquitis o infección respiratoria"], 3, "<b>Pecho cargado</b> + <b>flema</b> verdosa sugieren infección: <b>bronquitis</b>. Recuerda: «pecho cargado» es coloquial, no literal."],
+[1, "¿Cómo se dice «wheezing» en español médico?", ["El ronquido", "El estornudo", "El hipo", "Las sibilancias"], 3, "<b>Las sibilancias</b> son ese silbido al respirar, típico del asma y la bronquitis."],
+[1, "¿Para qué sirve la maniobra de Heimlich?", ["Para reanimar el corazón", "Para bajar la fiebre", "Para desatragantar a alguien", "Para medir la capacidad pulmonar"], 2, "La <b>maniobra de Heimlich</b> expulsa un objeto que obstruye la vía aérea. <b>Atragantarse</b> = <i>to choke</i>."],
+[1, "¿Qué es «la apnea»?", ["La interrupción de la respiración", "La dificultad para tragar", "Una tos con sangre", "Una infección de los pulmones"], 0, "<b>La apnea</b> es la pausa o interrupción de la respiración (p. ej. la <b>apnea del sueño</b>). Tragar = <i>to swallow</i>."],
+[1, "¿Cuántos lóbulos tiene el pulmón derecho?", ["Dos", "Tres", "Cuatro", "Uno"], 1, "El pulmón <b>derecho</b> tiene tres lóbulos (superior, medio e inferior); el <b>izquierdo</b>, solo dos, porque comparte espacio con el corazón."],
+[1, "¿Qué estructura impide que la comida entre en la vía aérea al tragar?", ["La laringe", "La epiglotis", "La tráquea", "El diafragma"], 1, "<b>La epiglotis</b> es como una tapa que cierra la vía aérea al tragar. Si falla, nos atragantamos."],
+[1, "¿Qué prueba mide la función pulmonar soplando en un aparato?", ["La broncoscopia", "La radiografía de tórax", "La espirometría", "La gasometría"], 2, "<b>La espirometría</b> mide cuánto aire entra y sale de los pulmones. Es clave en el asma y la EPOC."],
+[1, "¿Qué órgano contiene las cuerdas vocales?", ["La faringe", "La tráquea", "La laringe", "El esófago"], 2, "<b>La laringe</b> aloja las <b>cuerdas vocales</b>. Explorarla es hacer una <b>laringoscopia</b>."],
+[1, "¿Qué es «el neumotórax»?", ["Líquido en los pulmones", "Aire acumulado que colapsa el pulmón", "Una infección pulmonar", "Un coágulo en el pulmón"], 1, "<b>El neumotórax</b> es aire en la cavidad pleural que hace que el pulmón se colapse."],
+[1, "¿Cómo se llama la inflamación de los bronquios?", ["La neumonía", "El enfisema", "La pleuritis", "La bronquitis"], 3, "<b>La bronquitis</b> inflama los bronquios; <b>la neumonía</b> (o pulmonía) afecta al tejido pulmonar."],
+[1, "El paciente dice: «me falta el aire al subir escaleras». ¿Qué le preguntarías después?", ["¿Cuántos años tiene?", "¿Le gusta hacer deporte?", "¿Desde cuándo le ocurre y con qué esfuerzo aparece?", "¿Vive cerca del hospital?"], 2, "Ante la <b>disnea de esfuerzo</b>, precisar el <b>tiempo de evolución</b> y el esfuerzo que la desencadena orienta el diagnóstico."],
+[1, "¿Qué es «un embolismo pulmonar»?", ["Una inflamación de la pleura", "Aire dentro del pulmón", "Una acumulación de flema", "Un coágulo que obstruye una arteria del pulmón"], 3, "<b>La embolia pulmonar</b>: un coágulo, normalmente de la pierna, viaja y bloquea una arteria pulmonar. Es una urgencia."],
+[1, "¿Qué aparato administra medicación en forma de vapor para inhalarla?", ["El nebulizador", "El desfibrilador", "El estetoscopio", "El tensiómetro"], 0, "<b>El nebulizador</b> convierte el medicamento líquido en vapor. El <b>respirador</b> (ventilador) es otra cosa: respira por el paciente."],
+[1, "¿Qué significa «toser flema»?", ["Expulsar mucosidad al toser", "Toser sangre", "Toser sin parar", "Toser por alergia"], 0, "<b>Toser flema</b> = <i>to cough up phlegm</i>. Si es sangre, decimos <b>toser sangre</b> (hemoptisis): siempre es motivo de alarma."],
+[1, "¿Qué enfermedad respiratoria se asocia clásicamente al tabaquismo prolongado?", ["La apnea del sueño", "El enfisema", "La alergia estacional", "El hipo crónico"], 1, "<b>El enfisema</b> destruye los alvéolos y forma parte de la EPOC. Se asocia sobre todo al <b>tabaco</b>."],
+[2, "¿Qué forma el sistema nervioso central (SNC)?", ["Los nervios de brazos y piernas", "El cerebro y el corazón", "El cerebro y la médula espinal", "Solo el cerebro"], 2, "El <b>SNC</b> = <b>cerebro</b> + <b>médula espinal</b>. Los nervios que salen de ahí forman el sistema nervioso <b>periférico</b>."],
+[2, "¿Qué lóbulo del cerebro procesa la visión?", ["El lóbulo frontal", "El lóbulo temporal", "El lóbulo parietal", "El lóbulo occipital"], 3, "El <b>lóbulo occipital</b>, en la parte de atrás de la cabeza, contiene la <b>corteza visual</b>."],
+[2, "¿Cómo se llama la célula básica del sistema nervioso?", ["La plaqueta", "El alvéolo", "El capilar", "La neurona"], 3, "<b>La neurona</b>. Se comunican mediante <b>neurotransmisores</b> como la dopamina o la serotonina."],
+[2, "El paciente dice: «Anoche me dio un ataque». ¿Qué debes hacer?", ["Activar el protocolo de derrame cerebral", "Recetar un ansiolítico", "Preguntar a qué se refiere exactamente", "Pedir una resonancia magnética"], 2, "«Ataque» es ambiguo: puede ser un <b>derrame cerebral</b>, un <b>ataque de pánico</b> o una convulsión. Pregunta siempre: «Cuando dice ataque, ¿a qué se refiere?»"],
+[2, "¿Qué es «la afasia»?", ["La pérdida de memoria", "La dificultad para hablar o comprender el lenguaje", "La parálisis de un brazo", "La pérdida de visión"], 1, "<b>La afasia</b> es un trastorno del lenguaje, frecuente tras un derrame cerebral. No confundir con <b>la apraxia</b> (dificultad para ejecutar movimientos)."],
+[2, "¿Qué neurotransmisor se asocia sobre todo con el placer y la recompensa?", ["La dopamina", "La serotonina", "La acetilcolina", "La melatonina"], 0, "<b>La dopamina</b>. La <b>serotonina</b> se relaciona con el ánimo y la <b>melatonina</b> regula el sueño."],
+[2, "¿Qué parte del cerebro coordina el equilibrio y los movimientos finos?", ["El cerebelo", "El hipocampo", "El tálamo", "El bulbo raquídeo"], 0, "<b>El cerebelo</b> («cerebro pequeño») coordina el equilibrio y la precisión del movimiento."],
+[2, "¿Qué estructura es clave para formar nuevos recuerdos?", ["La amígdala", "El cerebelo", "La médula espinal", "El hipocampo"], 3, "<b>El hipocampo</b> consolida la memoria. <b>La amígdala</b> se encarga sobre todo de las emociones, como el miedo."],
+[2, "¿Qué prueba registra la actividad eléctrica del cerebro?", ["El electrocardiograma (ECG)", "La resonancia magnética", "El electroencefalograma (EEG)", "El estudio PET"], 2, "<b>El electroencefalograma</b> mide la actividad eléctrica cerebral: se usa en epilepsia y trastornos del sueño."],
+[2, "¿Qué hormona regula el ciclo del sueño?", ["La oxitocina", "La melatonina", "La prolactina", "La tiroxina"], 1, "<b>La melatonina</b> se produce con la oscuridad y regula el sueño. <b>La oxitocina</b> se asocia al vínculo y al parto."],
+[2, "¿Qué significan las siglas TDAH?", ["Trastorno depresivo agudo hospitalario", "Trastorno de déficit de atención e hiperactividad", "Trastorno de ansiedad hiperaguda", "Trastorno del desarrollo auditivo"], 1, "<b>TDAH</b> = trastorno de déficit de atención e hiperactividad (<i>ADHD</i>). Fíjate en cómo se abrevian los trastornos en español."],
+[2, "El paciente dice que tiene «mucha presión» y le duele el pecho al hablar de su trabajo. ¿Qué explorarías?", ["Solo la presión arterial", "Solo el corazón", "Si se refiere a estrés emocional o a la presión arterial", "Su nivel de colesterol"], 2, "«Presión» es ambigua: puede ser <b>presión arterial</b> o <b>estrés emocional</b>. Aclarar antes de actuar evita un error diagnóstico."],
+[2, "¿Qué es un «derrame cerebral» (o ictus)?", ["Una infección del cerebro", "Un tumor cerebral", "Una crisis de ansiedad", "Una interrupción del riego sanguíneo al cerebro"], 3, "El <b>derrame cerebral</b> ocurre cuando un vaso se obstruye o se rompe. En inglés: <i>stroke</i>."],
+[2, "¿Qué sistema nervioso se activa en la respuesta de «lucha o huida»?", ["El parasimpático", "El somático", "El simpático", "El central"], 2, "<b>El simpático</b> acelera el corazón y prepara para actuar. <b>El parasimpático</b> hace lo contrario: relaja y digiere."],
+[2, "¿Qué es «una convulsión»?", ["Una contracción muscular involuntaria por actividad eléctrica anormal", "Un desmayo por bajada de tensión", "Un temblor por frío", "Un espasmo del estómago"], 0, "<b>La convulsión</b> se debe a descargas eléctricas anormales en el cerebro. Es típica de la <b>epilepsia</b>."],
+[2, "¿Cómo se llama la sustancia protectora que rodea el cerebro y la médula espinal?", ["El líquido cefalorraquídeo", "El líquido sinovial", "El plasma", "La linfa"], 0, "<b>El líquido cefalorraquídeo</b> amortigua y protege. Se extrae con una <b>punción lumbar</b>."],
+[2, "¿Qué significa «TEPT»?", ["Trastorno esquizoide de la personalidad", "Trastorno de estrés postraumático", "Trastorno epiléptico temporal", "Trastorno emocional pasajero"], 1, "<b>TEPT</b> = trastorno de estrés postraumático (<i>PTSD</i>). Aparece tras vivir o presenciar un suceso traumático."],
+[3, "¿Cuántos huesos tiene aproximadamente el esqueleto de un adulto?", ["206", "106", "306", "406"], 0, "Unos <b>206 huesos</b>. Los bebés nacen con más (unos 270): algunos se fusionan al crecer."],
+[3, "¿Cuál es el hueso más largo del cuerpo humano?", ["El húmero", "La tibia", "La clavícula", "El fémur"], 3, "<b>El fémur</b>, el hueso del muslo. La columna no es un hueso, sino un conjunto de <b>vértebras</b>."],
+[3, "La paciente dice: «Me torcí el tobillo». ¿Qué le recomendarías primero?", ["Correr para no perder movilidad", "Reposo, hielo, compresión y elevación", "Masajear con fuerza la zona", "Aplicar calor inmediatamente"], 1, "<b>Reposo, hielo, compresión y elevación</b> (RICE en inglés). Fíjate: «me torcí <b>el</b> tobillo», no «mi tobillo»."],
+[3, "¿Para qué sirve un «cabestrillo»?", ["Para caminar tras una fractura de pierna", "Para proteger la rodilla", "Para inmovilizar el brazo", "Para vendar una herida abierta"], 2, "<b>El cabestrillo</b> (<i>sling</i>) sostiene el brazo. Para la pierna usarías <b>muletas</b>; para la rodilla, una <b>rodillera</b>."],
+[3, "¿Qué diferencia hay entre «una fractura» y «un esguince»?", ["Ninguna, son sinónimos", "La fractura es del músculo; el esguince, del hueso", "El esguince siempre es más grave", "La fractura es del hueso; el esguince, del ligamento"], 3, "<b>Fractura</b> = rotura de un <b>hueso</b>. <b>Esguince</b> = lesión de un <b>ligamento</b> por torcedura."],
+[3, "¿Qué estructura une el músculo con el hueso?", ["El ligamento", "El tendón", "El cartílago", "La articulación"], 1, "<b>El tendón</b> une músculo con hueso; <b>el ligamento</b> une hueso con hueso."],
+[3, "¿Qué prueba se usa habitualmente para ver una fractura?", ["El electrocardiograma", "La colonoscopia", "La radiografía", "El análisis de sangre"], 2, "<b>La radiografía</b> (rayos X) es la prueba inicial para el hueso. Para partes blandas, mejor <b>resonancia magnética</b>."],
+[3, "¿Cómo se llama el aparato ortopédico que se usa apoyado bajo los brazos para caminar?", ["Las muletas", "La rodillera", "El cabestrillo", "La tobillera"], 0, "<b>Las muletas</b> (<i>crutches</i>) descargan el peso de la pierna lesionada."],
+[3, "¿Qué es «la médula ósea»?", ["El nervio dentro de la columna", "El líquido de las articulaciones", "La capa exterior del hueso", "El tejido del interior del hueso donde se forma la sangre"], 3, "<b>La médula ósea</b> produce las células de la sangre. Ojo: no es lo mismo que <b>la médula espinal</b> (nerviosa)."],
+[3, "¿Cómo se llaman los huesos que forman la columna vertebral?", ["Las costillas", "Los cartílagos", "Las vértebras", "Los meniscos"], 2, "<b>Las vértebras</b>. Entre ellas hay <b>discos</b> que amortiguan; si uno se sale, hablamos de <b>hernia discal</b>."],
+[3, "«Entablillar» una pierna significa…", ["Vendarla con una venda elástica", "Inmovilizarla con una tablilla o férula", "Elevarla sobre un cojín", "Aplicarle hielo"], 1, "<b>Entablillar</b> = inmovilizar con una <b>tablilla / férula</b> (<i>splint</i>) para que el hueso no se mueva."],
+[3, "¿Qué articulación se sustituye en una «prótesis de cadera»?", ["La rodilla", "La unión entre el fémur y la pelvis", "El hombro", "El tobillo"], 1, "El <b>reemplazo de articulación</b> de cadera sustituye la unión entre el fémur y la pelvis por una prótesis."],
+[3, "¿Qué significa que un músculo esté «contracturado»?", ["Que está roto", "Que está inflamado por una infección", "Que está contraído de forma involuntaria y duele", "Que ha perdido fuerza"], 2, "<b>La contractura</b> es una contracción mantenida e involuntaria. No es una rotura: suele mejorar con calor y reposo."],
+[3, "¿Qué es «la artroscopia»?", ["Mirar dentro de una articulación con una cámara", "Una radiografía de la articulación", "Una inyección en la articulación", "Un tipo de masaje terapéutico"], 0, "<b>La artroscopia</b> es una endoscopia de la articulación: entra una cámara por una pequeña incisión."],
+[3, "El paciente dice: «Me di un golpe y tengo un moratón». ¿Cómo se dice «moratón» en inglés?", ["Burn", "Blister", "Scar", "Bruise"], 3, "<b>El moratón</b> (o cardenal, hematoma) = <i>bruise</i>. <b>La quemadura</b> = <i>burn</i>; <b>la ampolla</b> = <i>blister</i>."],
+[3, "¿Qué profesional trata la recuperación del movimiento tras una lesión?", ["El radiólogo", "El anestesista", "El podólogo", "El fisioterapeuta"], 3, "<b>El fisioterapeuta</b> hace <b>fisioterapia</b>. Ojo con el género: <b>el/la terapeuta</b>."],
+[3, "¿Qué hueso protege el cerebro?", ["El cráneo", "El esternón", "La pelvis", "La escápula"], 0, "<b>El cráneo</b>. Un golpe fuerte puede provocar un <b>traumatismo craneoencefálico (TEC)</b>."],
+[4, "¿Cuál es el orden correcto del recorrido de la comida?", ["Boca → estómago → esófago → intestino", "Esófago → boca → estómago → intestino", "Boca → esófago → estómago → intestino", "Boca → intestino → estómago → esófago"], 2, "<b>Boca → esófago → estómago → intestino delgado → intestino grueso</b>. El esófago va <i>antes</i> del estómago."],
+[4, "El paciente dice: «Tengo empacho». ¿Qué significa?", ["Tiene indigestión: la comida «no le baja»", "Tiene una infección grave", "Está estreñido", "Le duele la cabeza"], 0, "<b>El empacho</b> es un término popular para la <b>indigestión</b>. Pide siempre que el paciente lo explique con sus palabras."],
+[4, "¿Qué órgano produce la bilis?", ["El páncreas", "El estómago", "El riñón", "El hígado"], 3, "<b>El hígado</b> produce la bilis, que se almacena en la <b>vesícula biliar</b>. Quitarla es una <b>colecistectomía</b>."],
+[4, "Un paciente hispanohablante dice que está «constipado». ¿Qué quiere decir probablemente?", ["Que está estreñido", "Que tiene fiebre", "Que tiene náuseas", "Que está resfriado"], 3, "¡Cuidado! En español, <b>constipado</b> suele significar <b>resfriado</b>, no <i>constipated</i> (estreñido). Falso cognado clásico."],
+[4, "¿Qué es «el reflujo»?", ["El ácido del estómago que sube al esófago", "Una obstrucción del intestino", "Un vómito con sangre", "Una inflamación del hígado"], 0, "<b>El reflujo</b> gastroesofágico produce <b>acidez</b> (<i>heartburn</i>), sobre todo después de comer o al tumbarse."],
+[4, "¿Qué prueba explora el intestino grueso con una cámara?", ["La gastroscopia", "La broncoscopia", "La colonoscopia", "La cistoscopia"], 2, "<b>La colonoscopia</b> explora el colon. <b>La gastroscopia</b> ve el esófago y el estómago."],
+[4, "¿Dónde se absorben la mayoría de los nutrientes?", ["En el estómago", "En el intestino delgado", "En el intestino grueso", "En el esófago"], 1, "En el <b>intestino delgado</b>. El <b>intestino grueso</b> absorbe sobre todo agua y forma las heces."],
+[4, "¿Qué significa «estar en ayunas»?", ["Tener hambre constante", "Haber vomitado", "Estar a dieta", "No haber comido ni bebido durante unas horas"], 3, "<b>En ayunas</b> (<i>fasting</i>) es imprescindible para muchos análisis. Frase útil: «¿Tengo que estar en ayunas?»"],
+[4, "¿Qué órgano se extirpa en una «apendicectomía»?", ["La vesícula biliar", "El bazo", "El apéndice", "Una parte del colon"], 2, "<b>La apendicectomía</b> extirpa el apéndice. Fíjate en el sufijo <b>-ectomía</b> = extirpar."],
+[4, "El paciente refiere «sangre en las heces». ¿Qué prueba sería razonable?", ["Una colonoscopia", "Una radiografía de tórax", "Un electrocardiograma", "Una espirometría"], 0, "La <b>sangre en heces</b> obliga a descartar patología del colon: se pide <b>sangre oculta en heces</b> y <b>colonoscopia</b>."],
+[4, "¿Qué es «la gastritis»?", ["Una infección del intestino", "Una úlcera en el esófago", "La inflamación de la pared del estómago", "Un cálculo en la vesícula"], 2, "<b>La gastritis</b> es la inflamación de la mucosa gástrica: da dolor, acidez y sensación de pesadez."],
+[4, "¿Qué órgano produce la insulina?", ["El páncreas", "El hígado", "El riñón", "La vesícula biliar"], 0, "<b>El páncreas</b> produce insulina. Si falla, aparece la <b>diabetes</b>."],
+[4, "«Tragar» en inglés es…", ["To chew", "To swallow", "To choke", "To breathe"], 1, "<b>Tragar</b> = <i>to swallow</i>; <b>masticar</b> = <i>to chew</i>; <b>atragantarse</b> = <i>to choke</i>."],
+[4, "¿Qué significa «las náuseas»?", ["Dolor abdominal", "Diarrea", "Pérdida de apetito", "Ganas de vomitar"], 3, "<b>Las náuseas</b> son las ganas de vomitar. <b>Vomitar</b> es la acción; en coloquial también «devolver»."],
+[4, "¿Qué es «la deshidratación»?", ["La acumulación de líquido en el abdomen", "La pérdida excesiva de líquidos del cuerpo", "La retención de agua en las piernas", "La falta de apetito"], 1, "<b>La deshidratación</b> es frecuente tras vómitos y diarrea, sobre todo en niños y mayores."],
+[4, "¿Cómo se llama la acumulación de líquido en la cavidad abdominal?", ["El edema", "La ascitis", "La flema", "La bilis"], 1, "<b>La ascitis</b> es líquido en el abdomen, frecuente en enfermedad hepática avanzada. <b>El edema</b> es hinchazón, típicamente en las piernas."],
+[5, "¿Cuál es el órgano más grande del cuerpo humano?", ["La piel", "El hígado", "Los pulmones", "El intestino"], 0, "<b>La piel</b>. Protege, regula la temperatura y es nuestro órgano del tacto."],
+[5, "¿Qué mide la prueba de «agudeza visual»?", ["La presión del ojo", "La claridad con que se ve", "El color de los ojos", "El movimiento ocular"], 1, "La <b>agudeza visual</b> mide la nitidez de la visión: es la prueba de leer las letras del cartel."],
+[5, "El paciente dice: «Creo que tengo mal de ojo». ¿Qué haces?", ["Le preguntas qué quiere decir exactamente", "Le explicas que eso no existe", "Le recetas gafas directamente", "Lo derivas a psiquiatría"], 0, "Podría querer decir «tengo <b>un ojo malo</b>» (un problema en un ojo) o referirse a la creencia del <b>mal de ojo</b>. Pregunta antes de actuar."],
+[5, "¿Dónde está el tímpano?", ["En el ojo", "En la nariz", "En el oído", "En la garganta"], 2, "<b>El tímpano</b> está en el <b>oído</b>: es la membrana que vibra con el sonido. La prueba de la audición es la <b>audiometría</b>."],
+[5, "¿Qué especialista trata los problemas de la vista?", ["El otorrinolaringólogo", "El oftalmólogo", "El dermatólogo", "El podólogo"], 1, "<b>El oftalmólogo</b> trata los ojos; <b>el otorrino</b>, oído, nariz y garganta; <b>el dermatólogo</b>, la piel."],
+[5, "¿Qué significa «ver borroso»?", ["Ver doble", "No ver nada", "Ver sin nitidez, con las imágenes poco definidas", "Ver manchas negras"], 2, "<b>Ver borroso</b> (<i>blurry vision</i>) es perder nitidez. <b>Ver doble</b> es <b>diplopía</b>."],
+[5, "¿Para qué sirve el agua oxigenada?", ["Para aliviar el dolor de cabeza", "Para limpiar y desinfectar una herida", "Para bajar la fiebre", "Para cicatrizar quemaduras graves"], 1, "<b>El agua oxigenada</b> (<i>hydrogen peroxide</i>) limpia y desinfecta heridas superficiales."],
+[5, "El paciente se quemó la mano con el horno. ¿Qué le indicas primero?", ["Aplicar hielo directamente", "Untar mantequilla", "Aplicar agua fría abundante sobre la quemadura", "Reventar las ampollas"], 2, "<b>Agua fría abundante</b>, nunca hielo directo ni remedios caseros. Después, cubrir con una <b>gasa esterilizada</b>."],
+[5, "¿Qué es «una ampolla»?", ["Una herida profunda", "Una cicatriz elevada", "Una mancha en la piel", "Una bolsa de líquido bajo la piel por roce o quemadura"], 3, "<b>La ampolla</b> = <i>blister</i>. No conviene reventarla: la piel protege de la infección."],
+[5, "¿Qué capa de la piel es la más externa?", ["La dermis", "La hipodermis", "El tejido subcutáneo", "La epidermis"], 3, "<b>Epidermis</b> (fuera) → <b>dermis</b> → <b>hipodermis</b> o tejido subcutáneo (dentro)."],
+[5, "¿Qué es «la conjuntivitis»?", ["Una infección del oído", "La inflamación de la membrana que cubre el ojo", "Una alergia de la piel", "Una inflamación de la garganta"], 1, "<b>La conjuntivitis</b> inflama la conjuntiva: ojo rojo, legañas y picor. Suele ser muy contagiosa."],
+[5, "El paciente dice: «Me raspé la rodilla». ¿Qué le indicarías en casa?", ["Dejarla al aire sin limpiar", "Aplicar hielo durante una hora", "Tomar antibióticos sin receta", "Lavarse y vendarse la herida todos los días"], 3, "<b>Lávese y véndese la herida todos los días.</b> Fíjate en el imperativo con pronombre: <b>lávese</b>, <b>véndese</b>."],
+[5, "¿Qué prueba mide la audición?", ["La audiometría", "La oftalmoscopia", "La espirometría", "La endoscopia"], 0, "<b>La audiometría</b> mide la audición. <b>La oftalmoscopia</b> explora el fondo del ojo."],
+[5, "¿Qué son «las cataratas»?", ["Una infección de la córnea", "Un exceso de lágrimas", "Una inflamación del párpado", "La opacidad del cristalino del ojo"], 3, "<b>Las cataratas</b> nublan el cristalino y hacen ver borroso. Se corrigen con <b>cirugía de la catarata</b>."],
+[5, "¿Qué significa «la cicatriz»?", ["La marca que queda en la piel tras curar una herida", "Una herida abierta", "Una quemadura reciente", "Una infección de la piel"], 0, "<b>La cicatriz</b> = <i>scar</i>. El verbo es <b>cicatrizar</b>: «la herida cicatriza bien»."],
+[5, "¿Qué recomendarías a un paciente con una herida que «supura»?", ["Que la deje al aire", "Que aplique calor", "Que acuda a consulta: puede estar infectada", "Que la cubra y espere un mes"], 2, "Si una herida <b>supura</b> (sale pus), hay signos de <b>infección</b>: debe valorarla un profesional."]
+];
+
+/* ================== ESTADO ================== */
+let sel=new Set(SYS.map(s=>s.id)), qlen=20, quiz=[], qi=0, score=0, streak=0, best=0, wrong=[], answered=false;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const show=id=>document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
+
+/* ---- pantalla inicio ---- */
+const chips=$("syschips");
+SYS.forEach(s=>{
+  const b=document.createElement("button");
+  b.className="sys on";b.dataset.id=s.id;
+  b.innerHTML='<span class="dot"></span>'+s.ic+' '+s.n;
+  b.onclick=()=>{
+    if(sel.has(s.id)){ if(sel.size===1)return; sel.delete(s.id);b.classList.remove("on"); }
+    else { sel.add(s.id);b.classList.add("on"); }
+    refreshPool();
+  };
+  chips.appendChild(b);
+});
+const lens=[10,20,50,"Todas"];
+const lenrow=$("lenrow");
+lens.forEach(l=>{
+  const b=document.createElement("button");
+  b.className="len"+(l===20?" on":"");b.textContent=l===("Todas")?"Todas":l+" preguntas";
+  b.onclick=()=>{qlen=l;document.querySelectorAll(".len").forEach(x=>x.classList.remove("on"));b.classList.add("on");refreshPool();};
+  lenrow.appendChild(b);
+});
+const poolQ=()=>Q.filter(q=>sel.has(q[0]));
+function refreshPool(){
+  const n=poolQ().length;
+  const real=qlen==="Todas"?n:Math.min(qlen,n);
+  $("poolinfo").textContent=n+" preguntas disponibles · jugarás "+real;
+  $("figcap").textContent=sel.size+(sel.size===1?" sistema":" sistemas")+" · "+n+" preguntas";
+  $("go").disabled=n===0;
+}
+refreshPool();
+$("go").onclick=()=>startQuiz(shuffle(poolQ()));
+
+/* ---- quiz ---- */
+function startQuiz(list){
+  const n=qlen==="Todas"?list.length:Math.min(qlen,list.length);
+  quiz=list.slice(0,n);qi=0;score=0;streak=0;best=0;wrong=[];
+  $("h-t").textContent=quiz.length;
+  show("s-quiz");renderQ();
+}
+function renderQ(){
+  answered=false;
+  const q=quiz[qi];
+  $("h-n").textContent=qi+1;$("h-score").textContent=score;
+  $("prog").style.width=(qi/quiz.length*100)+"%";
+  $("h-streak-pill").style.display=streak>=2?"":"none";$("h-streak").textContent=streak;
+  $("q-cat").textContent=SYS[q[0]].ic+" "+SYS[q[0]].n;
+  $("q-text").innerHTML=q[1];
+  const fb=$("q-fb");fb.className="fb";$("next").style.display="none";
+  const opts=$("q-opts");opts.innerHTML="";
+  opts.className="opts"+(q[2].length===2?" vf":"");
+  const keys=["A","B","C","D"];
+  q[2].forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.className="opt";b.dataset.i=i;
+    b.innerHTML='<span class="k">'+keys[i]+'</span><span>'+o+'</span>';
+    b.onclick=()=>answer(i);
+    opts.appendChild(b);
+  });
+}
+function answer(i){
+  if(answered)return;answered=true;
+  const q=quiz[qi],ok=i===q[3];
+  document.querySelectorAll("#q-opts .opt").forEach(b=>{
+    b.disabled=true;
+    const bi=+b.dataset.i;
+    if(bi===q[3])b.classList.add("correct");
+    else if(bi===i)b.classList.add("wrong");
+  });
+  if(ok){score++;streak++;best=Math.max(best,streak);}
+  else{streak=0;wrong.push({q:q,given:i});}
+  $("h-score").textContent=score;
+  $("h-streak-pill").style.display=streak>=2?"":"none";$("h-streak").textContent=streak;
+  const fb=$("q-fb");
+  fb.className="fb on "+(ok?"good":"bad");
+  $("fb-t").innerHTML=ok?(streak>=3?"🔥 ¡"+streak+" seguidas!":"✅ ¡Correcto!"):"❌ No exactamente";
+  $("fb-x").innerHTML=q[4];
+  $("next").style.display="";
+  $("next").textContent=qi+1>=quiz.length?"Ver resultados →":"Siguiente →";
+}
+$("next").onclick=()=>{qi++;if(qi>=quiz.length)finish();else renderQ();};
+$("quit").onclick=()=>{if(confirm("¿Salir del quiz? Perderás el progreso."))show("s-start");};
+
+/* ---- resultados ---- */
+function finish(){
+  $("prog").style.width="100%";
+  const pct=Math.round(score/quiz.length*100);
+  show("s-res");
+  $("r-pct").textContent=pct+"%";
+  $("r-frac").textContent=score+" de "+quiz.length;
+  setTimeout(()=>{$("ring-fg").style.strokeDashoffset=477-(477*pct/100);},120);
+  const badge=pct===100?["🏆 ¡Perfecto!","Dominas el vocabulario del cuerpo humano. ¿Podrías explicárselo a un paciente sin usar tecnicismos?"]
+    :pct>=80?["🌟 ¡Excelente!","Muy buen nivel. Repasa los pocos términos que fallaste y quedará redondo."]
+    :pct>=60?["💪 ¡Bien!","Vas por buen camino. Fíjate en los sistemas más flojos y repásalos con las listas de vocabulario."]
+    :pct>=40?["📖 A repasar","Tienes la base. Vuelve a las listas de vocabulario y juega otra vez: se aprende repitiendo."]
+    :["🌱 Empezamos","Es material nuevo y es normal. Repasa el vocabulario y vuelve: verás la diferencia."];
+  $("r-badge").textContent=badge[0];$("r-msg").textContent=badge[1];
+  if(best>=3){$("r-msg").textContent+=" Tu mejor racha: "+best+" seguidas.";}
+  // barras por sistema
+  const bars=$("r-bars");bars.innerHTML="";
+  const stats={};
+  quiz.forEach(q=>{const s=q[0];stats[s]=stats[s]||{t:0,c:0};stats[s].t++;});
+  quiz.forEach(q=>{ if(!wrong.find(w=>w.q===q)) stats[q[0]].c++; });
+  Object.keys(stats).sort((a,b)=>stats[b].c/stats[b].t-stats[a].c/stats[a].t).forEach(k=>{
+    const st=stats[k],p=Math.round(st.c/st.t*100);
+    const d=document.createElement("div");d.className="bar";
+    d.innerHTML='<span class="bn">'+SYS[k].ic+' '+SYS[k].n+'</span><span class="bs">'+st.c+'/'+st.t+'</span><div class="btrack"><div style="width:0"></div></div>';
+    bars.appendChild(d);
+    setTimeout(()=>{d.querySelector(".btrack>div").style.width=p+"%";d.querySelector(".btrack>div").style.background=p>=80?"#27AE60":p>=50?"#E8A33D":"#C0392B";},200);
+  });
+  // repaso de fallos
+  const rev=$("r-review");rev.innerHTML="";
+  if(!wrong.length){
+    $("r-review-card").style.display="none";
+    $("failed").style.display="none";
+  } else {
+    $("r-review-card").style.display="";
+    $("failed").style.display="";
+    wrong.forEach(w=>{
+      const d=document.createElement("div");d.className="rv";
+      d.innerHTML='<div class="rq">'+SYS[w.q[0]].ic+' '+w.q[1]+'</div>'+
+        '<div><span class="ra">'+w.q[2][w.given]+'</span><span class="rc">✓ '+w.q[2][w.q[3]]+'</span></div>'+
+        '<div class="re">'+w.q[4]+'</div>';
+      rev.appendChild(d);
+    });
+  }
+}
+$("again").onclick=()=>startQuiz(shuffle(poolQ()));
+$("failed").onclick=()=>{const list=wrong.map(w=>w.q);const keep=qlen;qlen="Todas";startQuiz(shuffle(list));qlen=keep;};
+$("home").onclick=()=>show("s-start");
+</script>
+</body>
+</html>
